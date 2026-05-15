@@ -1,0 +1,85 @@
+Load Balancers:
+1) How does load balancing contribute to Fault tolerance? What about high availability?
+
+	The load balancer contributes to fault tolerance because the load balancer distributes traffic. By checking the health of the backends, it determines which instances to send traffic to. If a instance is unhealthy, it redistributes to traffic to instances that are healthy with zero downtime. 
+
+	Load balancing contributes to high availability through the ability to route traffic to multiple regions and zones especially in times outages or service to minimize 	downtime.  
+ 
+2) Do global load balancers decrease latency for end users? Why or why not?
+
+	Yes because the load balancer rotes traffic to the better or closest data center to user.
+ 
+3) What are LB health checks for? Do we always need them? Is a LB different from a reverse proxy?
+	
+	Health checks check the condition of the instances to make sure they're functioning properly. If they're unhealthy, autoscaling tears down the unhealthy instance and creates another instance with the same configuration of the managed instance group. 
+	
+	Health checks are always needed, its recommended to have because health checks help with high availability and routing traffic to the best place to go. 
+
+	Load balancers distributes traffic across multiple servers while a reverse proxy handles caching and security.  
+
+4) What are LB routing rules and URL maps for? Give an example or two of them in use.
+
+	A set of routing rules for incoming HTTP(S) requests to specific backend services or buckets.
+ 
+5) Explain what an anycast IP address is used for in the context of a global load balancer.
+
+	A single IP address that represents all of the servers within the global load balancer. Since the LB is global, depending on your location, the LB will distribute traffic 	to closest data center for low latency.
+
+Cloud Armor:
+
+1) What does cloud armor offer?
+
+	Custom or pre-configured WAF, Bot management with the use reCAPTCHA to stop fraud, logging & monitoring, rate limiting to protect against a large number of requests against your application/s and detection & protection against DDoS attacks.  
+ 
+2) Why is it used in the first place?
+
+	To protect your deployments from different types of threats (DDoS, XSS, and SQLi).
+
+3) What layer in the OSI model does it operate at? Why is this important and how is this firewall different from VPC firewall rules?
+
+	Layer 7. Cloud armor offers better protection especially dealing with OWASP and traffic based on HTTP(S) request. Cloud armor controls to HTTP(S) traffic while VPC firewall rules control basic traffic flow between instances.
+ 
+4) What are rate based rules for?
+
+	Rate rules protect your applications from a large number of requests that can flood your instances and prevent legitimate users from accessing their applications. 
+
+5) What is reCAPTCHA and how does it relate to this service?
+
+	reCAPTCHA is a security measure to deter fraud and distinguish a real person from a non entity. It stops the bots from being to access a legitimate person's account or application. 
+
+Cloud CDN:
+ 
+1) What are POPs used for?
+
+	POPs help to bring content close to the user and cloud services as possible.
+ 
+2) What kind of files are served with Cloud CDN?
+
+	Static and dynamic. For example, streaming media, web pages, images, and documents.
+ 
+3) What services can be used with cloud CDN for the source of content (the origin)?
+
+	GCE, GCS, GKE
+ 
+4) Does Cloud CDN help protect against any types of malicious actors or cyberattacks? Explain.
+
+	 Cloud CDN integrates Cloud Armor to protect against DDoS attacks, HTTP (S) Load Balancing Integration for OWASP 10, IP Masking because the individual IPs of the instances are safely hid behind the load balancer.
+     
+5) Should an enterprise always use cloud CDN? Why or why not?
+
+	Yes because it provides a premium content delivery service to connect users with the cloud services they are trying to access safely and as quickly as possible while reducing costs for the enterprise. 
+ 
+6) What is TTL and how does it control content “freshness”?
+	
+	TTL, Time to Live, determines the maximum lifespan of the object in cache. It does this by utilizing two operational states, Immediate Delivery and Revalidation.
+
+
+References
+https://docs.cloud.google.com/load-balancing/docs/url-map
+https://cloud.google.com/blog/topics/developers-practitioners/google-cloud-global-external-https-load-balancer-deep-dive
+https://docs.cloud.google.com/armor/docs/rate-limiting-overview
+https://docs.cloud.google.com/armor/docs/bot-management
+https://www.geeksforgeeks.org/cloud-computing/what-is-google-cloud-cdn/
+https://docs.cloud.google.com/cdn/docs/web-security-best-practices
+https://docs.cloud.google.com/cdn/docs/overview
+https://www.google.com
